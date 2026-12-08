@@ -12,16 +12,24 @@
    pressed, and KEEPS it loaded after that: put away (a tap outside, Escape),
    the overlay only stops taking taps, so the music plays on.
 
+   window.ccOpenProfile() is the same trip for a program's EDIT PROFILE: the
+   phone's profile screen alone (src/ProgramProfile.jsx) — posted up as
+   { type: 'cc:profile' } when embedded, or shown by the same /mp3.html
+   overlay ({ type: 'cc:profile-show' }) when opened directly. One component
+   either way, so editing a profile from a program is the same however it was
+   entered.
+
    A plain script, served as is (data/site/hud/ is copied untouched), so both
    programs — one a Vite build, one static html — can share it. */
 (function () {
   var EMBED = new URLSearchParams(location.search).has('cc-embed') && window.parent !== window;
   var frame = null;
   var ready = false;
+  var want = 'mp3'; // which module the overlay shows: 'mp3' or 'profile'
 
   function show() {
     frame.style.pointerEvents = 'auto';
-    if (ready) frame.contentWindow.postMessage({ type: 'cc:mp3-show' }, location.origin);
+    if (ready) frame.contentWindow.postMessage({ type: want === 'profile' ? 'cc:profile-show' : 'cc:mp3-show' }, location.origin);
   }
 
   window.addEventListener('message', function (e) {
@@ -35,11 +43,12 @@
     }
   });
 
-  window.ccOpenMp3 = function () {
+  function open(what) {
     if (EMBED) {
-      try { window.parent.postMessage({ type: 'cc:mp3' }, location.origin); } catch (err) { /* no parent */ }
+      try { window.parent.postMessage({ type: what === 'profile' ? 'cc:profile' : 'cc:mp3' }, location.origin); } catch (err) { /* no parent */ }
       return;
     }
+    want = what;
     if (frame) return show();
     frame = document.createElement('iframe');
     frame.src = '/mp3.html';
@@ -49,5 +58,8 @@
       'position:fixed;left:0;top:0;width:100%;height:100%;border:0;margin:0;padding:0;' +
       'background:transparent;color-scheme:normal;z-index:2147483647;pointer-events:auto';
     document.body.appendChild(frame);
-  };
+  }
+
+  window.ccOpenMp3 = function () { open('mp3'); };
+  window.ccOpenProfile = function () { open('profile'); };
 })();
