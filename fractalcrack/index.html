@@ -107,13 +107,14 @@
   --console-w: calc(6 * var(--cell) + 5 * var(--gap));
   --console-h: calc(7 * var(--cell) + 6 * var(--gap));
   --hud-fade: .45s ease;
-  /* The CC exit plate's own footprint. Its WIDTH is two knobs — the hole it
-     sits in is the Seed and Display columns, so this spans them exactly and
-     its edges line up with the grid above it. The height then follows from
-     the plate's 96:62 aspect, which is what it was drawn at; keep the ratio
-     if the width ever changes, or the CC mark stops filling the box. */
+  /* The MP3 button's footprint. Its WIDTH is two knobs — the hole it sits in
+     is the Seed and Display columns, so this spans them exactly and its edges
+     line up with the grid above it. The height follows from the ART's aspect,
+     103:42 (hud/mp3-button.png since 2026-12-16; it was the old plate's
+     96:62), so the plateless image fills the button exactly. Keep it in step
+     if that art changes shape. */
   --cc-exit-w: calc(2 * var(--cell) + var(--gap));
-  --cc-exit-h: calc(var(--cc-exit-w) * 62 / 96);
+  --cc-exit-h: calc(var(--cc-exit-w) * 42 / 103);
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html,body{height:100%; overscroll-behavior:none}
@@ -189,15 +190,15 @@ body{
    own, opened from its Programs menu, or one of this page's own, opened
    directly — and the way back to the site is the logo under that module.
 
-   Plate colours are Pinballa's — black line art on a light plate — which is
-   also the only readable option here: cclogo.png is black, and this app's
-   chrome is black.
+   Since 2026-12-16 it has no plate: the MP3 art (white letters, black
+   outline, green and pink marks, on transparent) reads on the black chrome
+   and the fractal by itself, as it does in Pinballa.
 
    WHERE it sits: the console's own bottom-right corner, in the block of empty
    grid under the Seed and Display columns. Those two are five cells tall in a
    box that is seven (Signal is the long one), so there is always a 2x2 hole of
    cells there — 103px square at the smallest --cell this layout allows, which
-   is room to spare for an 83x55 plate. Derived from --console-h/--gap rather
+   is room to spare for the 2-cell-wide button. Derived from --console-h/--gap rather
    than measured, for exactly the reason #legend is: no element can be
    positioned against another element's box in CSS, and these are the numbers
    the console is built from. Keep them in step with GROUPS.
@@ -217,40 +218,32 @@ body{
      (Kaleidoscope) IS occupied unlike Seed's and Display's. */
   width:var(--cc-exit-w);
   height:var(--cc-exit-h);
-  display:flex; align-items:center; justify-content:center;
-  /* Proportional, or the mark would run to the border on a big screen and
-     swim in space on a small one — the plate spans a knob pair, so it grows
-     with --cell across a 46-88px range. */
-  padding:calc(var(--cc-exit-h) * 0.1) calc(var(--cc-exit-w) * 0.085);
-  /* The ring the control buttons wear. Theirs is painted into
-     blank-circle-red.png and greyed by `.g-controls .tint`, so the colour was
-     MEASURED rather than guessed: that art drawn through the same
-     `grayscale(1) brightness(1.06)` at this plate's size gives a ~5px band
-     running #303030 to #838383, averaging #505050. A solid 2px line at that
-     average carries the same weight as the soft ring. The drop-shadow is the
-     .cell one verbatim — everything else in the hud sits on that shadow, and
-     without it the plate reads as pasted on top of the console rather than as
-     part of it. */
-  border:2px solid #505050;
-  border-radius:8px;
-  background:#f2f2f2;
-  color:#111;
+  display:block;
+  /* NO PLATE (owner, 2026-12-16): the button is the transparent MP3 art and
+     nothing else, at the full size of its slot — no fill, border, rounding,
+     padding or shadow. (It used to be a #f2f2f2 plate with a 2px #505050
+     ring and the .cell drop-shadow, the mark padded inside it.) The slot's
+     height follows the art's own aspect (--cc-exit-h), so the image fills
+     the whole button edge to edge. */
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
   text-decoration:none;
   cursor:pointer;
-  filter:drop-shadow(0 2px 8px rgba(0,0,0,.65));
-  transition:background .15s ease, border-color .15s ease;
+  transition:filter .15s ease;
 }
+/* Hover is the same as Pinballa's MP3 button: a touch brighter, a faint glow. */
 @media (hover:hover) and (pointer:fine){
-  #ccExit:hover{ background:#fff; border-color:#000 }
+  #ccExit:hover{ filter:brightness(1.15) drop-shadow(0 0 3px rgba(255,255,255,.4)) }
 }
 #ccExit:focus-visible{outline:2px solid #fff; outline-offset:3px}
 #ccExit img{
-  /* cclogo.png is wide line art on transparent. It fills the content box and
-     `contain` keeps its aspect, so whichever of the two the plate runs out of
-     first is what sizes the mark — no second number to keep in step when the
-     plate is capped against a small hole. */
-  max-width:100%; max-height:100%;
-  width:auto; height:auto;
+  /* data/site/hud/mp3-button.png — the site-wide MP3 art (103x42 since
+     2026-12-16), stretched to the slot; `contain` keeps its aspect if a
+     phone's flex row squeezes the slot narrower than its height allows. */
+  display:block;
+  width:100%; height:100%;
   object-fit:contain;
   pointer-events:none;
 }

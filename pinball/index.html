@@ -93,9 +93,9 @@
         @keyframes pinballaSplashSpin {
             to { transform: rotate(360deg); }
         }
-    </style>
-  <script type="module" crossorigin src="/pinball/assets/index-ib26QcGV.js"></script>
-  <link rel="stylesheet" crossorigin href="/pinball/assets/index-DU8hZGjF.css">
+    </style>
+    <script type="module" crossorigin src="/pinball/assets/index-bvfnbMID.js"></script>
+  <link rel="stylesheet" crossorigin href="/pinball/assets/index-BxyCyXSu.css">
 </head>
 <body>
     <div id="pinballa-splash" role="status" aria-label="Loading">
@@ -116,7 +116,6 @@
             <div class="panel-scroll">
             <div class="panel-title-row">
                 <h3 class="panel-heading">Profile</h3>
-                <button id="btn-open-guide-profile" class="btn btn-secondary btn-icon" aria-label="Open guide" title="Guide"><span class="guide-btn-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v15H7a2 2 0 0 0-2 2V4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 19a2 2 0 0 1 2-2h12" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="guide-btn-spin" aria-hidden="true"></span></button>
             </div>
             <div id="auth-unlogged">
                 <div id="auth-prompt" class="auth-prompt"></div>
@@ -148,14 +147,6 @@
                     </div>
                     </div></div>
 
-                <div class="panel-section profile-opt accent-pink">
-                    <button type="button" id="btn-dd-upvoted" class="dd-plain-header" data-tilt aria-expanded="false" aria-controls="my-upvoted-body">
-                        Your upvoted machines <span class="dd-plain-arrow">&#9662;</span>
-                    </button>
-                    <div id="my-upvoted-body" class="dd-plain-body">
-                        <div id="my-upvoted-grid" class="pp-grid"></div>
-                    </div>
-                </div>
             </div>
 
 
@@ -255,7 +246,6 @@
                 <img class="welcome-logo" src="/pinball/ui/pinballa-logo.png" alt="Pinballa" draggable="false">
                 <p class="welcome-tagline">An online pinball machine maker</p>
                 <div class="welcome-actions">
-                    <button id="btn-open-guide" class="btn btn-secondary btn-icon welcome-guide-btn" aria-label="Open guide" title="Guide"><span class="guide-btn-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v15H7a2 2 0 0 0-2 2V4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 19a2 2 0 0 1 2-2h12" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="guide-btn-spin" aria-hidden="true"></span></button>
                     <button id="btn-welcome-exit" class="btn btn-primary welcome-enter-btn"><span class="welcome-enter-label">ENTER</span></button>
                 </div>
                 <label class="welcome-dontshow">
@@ -265,54 +255,33 @@
         </div>
     </div>
 
-    <div id="guide-viewer">
-        <div id="guide-slide">
-        <div id="guide-stage">
-            <div id="guide-sheet">
-                <img id="guide-cover" alt="" draggable="false">
-                <img id="guide-image" alt="Pinballa player guide" draggable="false">
-            </div>
-        </div>
-        <p id="guide-status" class="guide-status" role="status"></p>
-        </div><button id="btn-close-guide" class="btn-close guide-close" aria-label="Close guide"><img src="/pinball/ui/pinballa-exit.png" alt="" draggable="false"></button>
-    </div>
-
     <div id="app-container">
         <div id="left-column">
             <div id="logo-rectangle">
                 <img id="logo-still" src="/pinball/ui/pinballa-logo.png" alt="Pinballa" draggable="false">
             </div>
 
-            <div id="editor-panel">
-            <div class="editor-section">
-                <h3>Tools</h3>
-                <div class="editor-grid">
-                    <button id="btn-select" class="chip" data-chip aria-label="Select"><span class="chip-tilt"><span class="chip-flip"><span class="chip-face"></span><img class="chip-art" src="/pinball/tools/select.png" alt="Select"></span></span></button>
-                    <button id="btn-merge" class="chip" data-chip aria-label="Fuse"><span class="chip-tilt"><span class="chip-flip"><span class="chip-face"></span><img class="chip-art" src="/pinball/tools/merge.png" alt="Fuse"></span></span></button>
-                    <button id="btn-pen" class="chip" data-chip aria-label="Wall"><span class="chip-tilt"><span class="chip-flip"><span class="chip-face"></span><img class="chip-art" src="/pinball/tools/wall.png" alt="Wall"></span></span></button>
-                    <button id="btn-onion" class="chip" data-chip aria-label="Onion"><span class="chip-tilt"><span class="chip-flip"><span class="chip-face"></span><img class="chip-art" src="/pinball/tools/onion.png" alt="Onion"></span></span></button>
-                    <button id="btn-mirror" class="chip" data-chip aria-label="Mirror"><span class="chip-tilt"><span class="chip-flip"><span class="chip-face"></span><img class="chip-art" src="/pinball/tools/mirror.png" alt="Mirror"></span></span></button>
-                    <button id="btn-grid" class="chip" data-chip aria-label="Grid"><span class="chip-tilt"><span class="chip-flip"><span class="chip-face"></span><img class="chip-art" src="/pinball/tools/grid.png" alt="Grid"></span></span></button>
-                    <button id="btn-undo" class="chip" data-chip aria-label="Undo"><span class="chip-tilt"><span class="chip-flip"><span class="chip-face"></span><img class="chip-art" src="/pinball/tools/undo.png" alt="Undo"></span></span></button>
-                    <button id="btn-redo" class="chip" data-chip aria-label="Redo"><span class="chip-tilt"><span class="chip-flip"><span class="chip-face"></span><img class="chip-art" src="/pinball/tools/redo.png" alt="Redo"></span></span></button>
-                </div>
-            </div>
-            <div class="editor-section">
-                <h3>Components</h3>
-                <div class="editor-grid">
-                    <button id="btn-bumper" class="chip" data-chip aria-label="Bumper"><span class="chip-tilt"><span class="chip-flip"><span class="chip-face"></span><img class="chip-art" src="/pinball/tools/bumper.png" alt="Bumper"></span></span></button>
-                    <button id="btn-grabber" class="chip" data-chip aria-label="Grabber"><span class="chip-tilt"><span class="chip-flip"><span class="chip-face"></span><img class="chip-art" src="/pinball/tools/grabber.png" alt="Grabber"></span></span></button>
-                    <button id="btn-point" class="chip" data-chip aria-label="Point"><span class="chip-tilt"><span class="chip-flip"><span class="chip-face"></span><img class="chip-art" src="/pinball/tools/point.png" alt="Point"></span></span></button>
-                    <button id="btn-boss" class="chip" data-chip aria-label="Boss"><span class="chip-tilt"><span class="chip-flip"><span class="chip-face"></span><img class="chip-art" src="/pinball/tools/boss.png" alt="Boss"></span></span></button>
-                </div>
-            </div>
-            <div class="editor-section" id="gamemodes-section">
-                <h3>Gamemodes</h3>
-                <button id="btn-classic" class="banner-btn banner-full" data-tilt><img src="/pinball/ui/classic_icon.png" alt="Classic"></button>
-                <button id="btn-fantasies" class="banner-btn banner-full" data-tilt><img src="/pinball/ui/fantasies_icon.png" alt="Fantasies"></button>
+            <div id="editor-panel" class="px-toolbar" role="toolbar" aria-label="Tools" aria-orientation="vertical">
+                <button id="btn-select" class="px-tool" style="--i:0" aria-label="Select"></button>
+                <button id="btn-merge" class="px-tool" style="--i:1" aria-label="Fuse"></button>
+                <button id="btn-onion" class="px-tool" style="--i:2" aria-label="Onion"></button>
+                <button id="btn-pen" class="px-tool" style="--i:3" aria-label="Wall"></button>
+                <button id="btn-undo" class="px-tool" style="--i:4" aria-label="Undo"></button>
+                <button id="btn-redo" class="px-tool" style="--i:5" aria-label="Redo"></button>
+                <button id="btn-grid" class="px-tool" style="--i:6" aria-label="Grid"></button>
+                <button id="btn-mirror" class="px-tool" style="--i:7" aria-label="Mirror"></button>
+                <button id="btn-bumper" class="px-tool" style="--i:8" aria-label="Bumper"></button>
+                <button id="btn-grabber" class="px-tool" style="--i:9" aria-label="Grabber"></button>
+                <button id="btn-point" class="px-tool" style="--i:10" aria-label="Point"></button>
+                <button id="btn-boss" class="px-tool" style="--i:11" aria-label="Boss"></button>
+                <button id="btn-tool-tips" class="px-tool" style="--i:12" aria-label="Descriptions" aria-pressed="false"></button>
             </div>
 
+            <div id="gamemodes-section" hidden>
+                <button id="btn-classic" type="button" tabindex="-1">Classic</button>
+                <button id="btn-fantasies" type="button" tabindex="-1">Fantasies</button>
             </div>
+
 
         </div>
 
@@ -349,26 +318,21 @@
                 <div id="score-container">
                     <div id="score-display"></div>
                 </div>
-                <div id="mobile-modebar">
-                    <button type="button" class="modebar-btn" data-proxy="btn-classic" aria-label="Classic">
-                        <img src="/pinball/ui/classic_icon.png" alt="Classic" draggable="false">
-                    </button>
-                    <button type="button" class="modebar-btn" data-proxy="btn-fantasies" aria-label="Fantasies">
-                        <img src="/pinball/ui/fantasies_icon.png" alt="Fantasies" draggable="false">
-                    </button>
-                </div>
                 <div id="game-container">
                     <div id="tv-filter-layer">
                     <div id="game-inner">
                         <img src="/pinball/board/board.png" id="board" alt="Pinball Board" draggable="false">
+                        <canvas id="wall-art" width="360" height="690"></canvas>
                         <canvas id="walls-canvas"></canvas>
                         <canvas id="glow-canvas" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index: 14; pointer-events:none;"></canvas>
                         <canvas id="onion-canvas" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index: 13; pointer-events:none;"></canvas>
                         <canvas id="editor-canvas"></canvas>
+                        <canvas id="parts-canvas"></canvas>
                         <img src="/pinball/board/flipper_left.png" id="flipper-left" class="flipper" alt="Left Flipper" draggable="false">
                         <img src="/pinball/board/flipper_right.png" id="flipper-right" class="flipper" alt="Right Flipper" draggable="false">
                         <img src="/pinball/board/plunger.png" id="plunger" alt="Plunger" draggable="false">
-                        <div id="ball-pos"><div id="ball"></div></div>
+                        <div id="ball-pos"><div id="ball"><canvas id="ball-art" width="256" height="256"></canvas></div></div>
+                        <canvas id="feed-mask"></canvas>
                         <img id="overlay-skin" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; z-index:10; pointer-events:none; object-fit: fill;" draggable="false">
                     </div>
                     </div><button id="btn-fantasies-start" class="btn btn-primary" style="display: none;" data-tilt>PLAY</button>
@@ -392,18 +356,18 @@
         </div>
         <div id="right-column">
             <div id="settings-panel">
-                <div class="settings-scroll">
-                <button id="btn-open-arcade-public" class="banner-btn" data-tilt>
-                    <img src="/pinball/ui/arcade_icon.png" alt="Arcade">
+                <div class="settings-scroll" id="px-menu">
+                <button id="btn-open-arcade-public" class="px-title" type="button" style="--row:0" aria-label="Arcade">
+                    <img src="/pinball/ui/px/arcade.png" alt="Arcade" draggable="false">
                 </button>
-                <button id="btn-arcade" class="banner-btn" data-tilt>
-                    <img src="/pinball/ui/machine_shop_icon.png" alt="Machine Shop">
+                <button id="btn-arcade" class="px-title" type="button" style="--row:1" aria-label="Machine Shop">
+                    <img src="/pinball/ui/px/shop.png" alt="Shop" draggable="false">
                 </button>
 
-                <div class="menu-dropdown" id="dd-cosmetics">
-                    <button type="button" class="banner-btn dd-header" id="btn-dd-cosmetics" data-tilt
-                            aria-expanded="false" aria-controls="skins-container">
-                        <img src="/pinball/ui/cosmetics_icon.png" alt="Cosmetics">
+                <div class="menu-dropdown" id="dd-cosmetics" style="--row:2">
+                    <button type="button" class="px-title dd-header" id="btn-dd-cosmetics"
+                            aria-expanded="false" aria-controls="skins-container" aria-label="Cosmetics">
+                        <img src="/pinball/ui/px/cosmetics.png" alt="Cosmetics" draggable="false">
                     </button>
                     <div class="dd-body">
                 <div id="skins-container" class="panel-inset">
@@ -490,10 +454,10 @@
                     </div>
                 </div>
 
-                <div class="menu-dropdown" id="dd-save">
-                    <button type="button" class="banner-btn dd-header" id="btn-dd-save" data-tilt
-                            aria-expanded="false" aria-controls="save-container">
-                        <img src="/pinball/ui/save-buttons.png" alt="Save">
+                <div class="menu-dropdown" id="dd-save" style="--row:3">
+                    <button type="button" class="px-title dd-header" id="btn-dd-save"
+                            aria-expanded="false" aria-controls="save-container" aria-label="Settings">
+                        <img src="/pinball/ui/px/settings.png" alt="Settings" draggable="false">
                     </button>
                     <div class="dd-body">
                         <div id="save-container" class="panel-inset">
@@ -511,17 +475,19 @@
                 </div>
 
                 </div><div id="panel-profile">
-                    <button type="button" id="panel-profile-card" title="View your profile" data-tilt>
+                    <span class="px-profname" aria-hidden="true"></span>
+                    <button type="button" id="panel-profile-card" title="View your profile">
                         <span class="panel-profile-id">
                             <img id="panel-profile-pic" alt="">
                             <span class="panel-profile-nameclip"><span id="panel-profile-name">No Name</span></span>
                         </span>
                     </button>
-                    <button type="button" id="panel-profile-login" data-tilt>
-                        <span class="panel-profile-login-title">Not signed in</span>
+                    <button type="button" id="panel-profile-login" title="Log in or register to save, publish &amp; add custom skins">
+                        <span class="panel-profile-login-title">Log in</span>
                         <span class="panel-profile-login-sub">Log in or register to save, publish &amp; add custom skins</span>
                     </button>
-                    <a id="panel-profile-home" href="/" title="Music player" aria-label="Music player" data-tilt>
+                    <img class="px-ring" src="/pinball/ui/px/profile.png" alt="" aria-hidden="true" draggable="false">
+                    <a id="panel-profile-home" href="/" title="Music player" aria-label="Music player">
                         <img src="/hud/mp3-button.png" alt="Music player" draggable="false">
                     </a>
                 </div>
@@ -532,7 +498,7 @@
     <div id="arcade-modal">
         <div class="arcade-modal-content">
             <div class="arcade-modal-header">
-                <h2 id="arcade-modal-title">Pinball Machines</h2>
+                <h2 id="arcade-modal-title"><img id="arcade-title-img" src="/pinball/ui/px/arcade.png" alt="" draggable="false"><span class="sr-only" id="arcade-title-text">Pinball Machines</span></h2>
                 <div class="btn-row">
                     <button id="btn-close-arcade" class="btn-close btn-close-inline" aria-label="Close"><img src="/pinball/ui/pinballa-exit.png" alt="" draggable="false"></button>
                 </div>
@@ -541,6 +507,7 @@
                 <button type="button" class="arcade-filter-btn active" data-sort="new">New</button>
                 <button type="button" class="arcade-filter-btn" data-sort="popular">Popular</button>
                 <button type="button" class="arcade-filter-btn" data-sort="liked">Most Liked</button>
+                <button type="button" class="arcade-filter-btn" data-sort="mine">Your Likes</button>
             </div>
             <div id="arcade-list"></div>
             <button id="btn-new-machine"
@@ -553,14 +520,6 @@
     <div id="arcade-detail-modal">
         <button id="btn-close-detail" class="btn-close" aria-label="Close"><img src="/pinball/ui/pinballa-exit.png" alt="" draggable="false"></button>
         <div class="arcade-detail-content">
-            <div id="mode-selection-overlay">
-                <div class="mode-select-row">
-                    <button id="btn-mode-classic" class="banner-btn banner-full"><img src="/pinball/ui/classic_icon.png" alt="Classic"></button>
-                    <button id="btn-mode-fantasies" class="banner-btn banner-full"><img src="/pinball/ui/fantasies_icon.png" alt="Fantasies"></button>
-                </div>
-                <button id="btn-mode-back" class="btn btn-secondary mode-back-btn">BACK</button>
-            </div>
-
             <div class="arcade-detail-left">
                 <img id="detail-preview" src="">
             </div>
@@ -605,6 +564,14 @@
         </div>
     </div>
 
+    <div id="mode-selection-overlay" role="dialog" aria-label="Choose a game mode">
+        <div class="px-modes">
+            <button id="btn-mode-classic" class="px-mode px-mode-classic" type="button" aria-label="Classic"><img src="/pinball/ui/px/classic.png" alt="Classic" draggable="false"></button>
+            <button id="btn-mode-fantasies" class="px-mode px-mode-fantasies" type="button" aria-label="Fantasies"><img src="/pinball/ui/px/fantasies.png" alt="Fantasies" draggable="false"></button>
+        </div>
+        <button id="btn-mode-back" class="btn btn-secondary mode-back-btn" type="button">BACK</button>
+    </div>
+
     <div id="public-profile-modal" class="modal-backdrop">
         <div class="panel public-profile-panel">
             <button id="btn-close-public-profile" class="btn-close" aria-label="Close"><img src="/pinball/ui/pinballa-exit.png" alt="" draggable="false"></button>
@@ -623,7 +590,7 @@
             </div>
             </div></div>
     </div>
-
+
     <script src="/hud/mp3-host.js"></script>
 </body>
 </html>
